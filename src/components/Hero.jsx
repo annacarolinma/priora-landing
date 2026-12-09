@@ -1,3 +1,4 @@
+import Pic from './Pic.jsx'
 import { gsap, useGsap } from '../lib/gsap.js'
 
 export default function Hero() {
@@ -54,7 +55,7 @@ export default function Hero() {
         </div>
         <div className="tilt-wrap hero-in">
           <div className="tilt">
-            <img src="/img/ranking.jpg" width="1500" height="918" alt="Tela do Priora com o ranking de suspeitos e a probabilidade de cada um" />
+            <Pic src="/img/ranking.jpg" alt="Tela do Priora com o ranking de suspeitos e a probabilidade de cada um" />
           </div>
           <div className="chip">
             <b>88%</b>

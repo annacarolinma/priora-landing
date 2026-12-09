@@ -1,3 +1,4 @@
+import Pic from './Pic.jsx'
 import { gsap, useGsap } from '../lib/gsap.js'
 
 export default function Split({ id, rev = false, eyebrow, title, items, img, alt }) {
@@ -20,7 +21,7 @@ export default function Split({ id, rev = false, eyebrow, title, items, img, alt
             ))}
           </ul>
         </div>
-        <div className="shot"><img src={img} width="1500" height="918" loading="lazy" alt={alt} /></div>
+        <div className="shot"><Pic src={img} loading="lazy" alt={alt} /></div>
       </div>
     </section>
   )

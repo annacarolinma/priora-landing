@@ -1,3 +1,4 @@
+import Pic from './Pic.jsx'
 import { gsap, useGsap } from '../lib/gsap.js'
 
 const CARDS = [
@@ -22,7 +23,7 @@ export default function Platform() {
         <div className="plat">
           {CARDS.map(([src, alt, title, text]) => (
             <article className="pc glass" key={title}>
-              <img src={src} width="1500" height="918" loading="lazy" alt={alt} />
+              <Pic src={src} loading="lazy" alt={alt} />
               <div><h3>{title}</h3><p>{text}</p></div>
             </article>
           ))}

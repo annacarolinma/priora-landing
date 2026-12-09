@@ -26,28 +26,27 @@ export default function Problem() {
     gsap.to('.dot.w', { attr: { r: 5 }, duration: 1, repeat: -1, yoyo: true, ease: 'sine.inOut', stagger: 0.2 })
 
     // Em telas grandes a seção fica fixa e a rolagem aplica as evidências.
-    // Em celular e em janelas baixas não fixa: a animação acompanha o campo na rolagem.
+    // Em celular e em janelas baixas não fixa: a animação toca sozinha quando o campo aparece (scrub é instável com a barra do navegador do celular).
     const mm = gsap.matchMedia()
-    mm.add(
-      { pin: '(min-width: 901px) and (min-height: 700px)' },
-      (ctx) => {
-        const pinned = ctx.conditions.pin
-        gsap
-          .timeline({
-            scrollTrigger: pinned
-              ? { trigger: el.querySelector('.dots-pin'), start: 'top top', end: '+=140%', pin: true, scrub: 0.6, anticipatePin: 1 }
-              : { trigger: el.querySelector('.field'), start: 'top 78%', end: 'bottom 38%', scrub: 0.6 },
-          })
-          .to('.dot:not(.w)', { opacity: 0.08, attr: { r: 2 }, stagger: { amount: 1.2, from: 'edges' }, ease: 'none' }, 0)
-          .to('.ring', { opacity: 1, stagger: 0.25, duration: 0.5 }, 1.1)
-          .to('.tag', { opacity: 1, y: 0, stagger: 0.25, duration: 0.5 }, 1.2)
-          .to({}, { duration: 0.6 })
-          .eventCallback('onUpdate', function () {
-            const p = this.progress()
-            set(p < 0.33 ? 0 : p < 0.7 ? 1 : 2)
-          })
-      }
-    )
+    // matchMedia só executa a função quando a condição bate, então cada modo tem a sua condição
+    const build = (pinned) => {
+      gsap
+        .timeline({ delay: pinned ? 0 : 0.3,
+          scrollTrigger: pinned
+            ? { trigger: el.querySelector('.dots-pin'), start: 'top top', end: '+=140%', pin: true, scrub: 0.6, anticipatePin: 1 }
+            : { trigger: el.querySelector('.field'), start: 'top 80%', toggleActions: 'play none none none', once: true },
+        })
+        .to('.dot:not(.w)', { opacity: 0.08, attr: { r: 2 }, stagger: { amount: 1.2, from: 'edges' }, ease: 'none' }, 0)
+        .to('.ring', { opacity: 1, stagger: 0.25, duration: 0.5 }, 1.1)
+        .to('.tag', { opacity: 1, y: 0, stagger: 0.25, duration: 0.5 }, 1.2)
+        .to({}, { duration: 0.6 })
+        .eventCallback('onUpdate', function () {
+          const p = this.progress()
+          set(p < 0.33 ? 0 : p < 0.7 ? 1 : 2)
+        })
+    }
+    mm.add('(min-width: 901px) and (min-height: 700px)', () => build(true))
+    mm.add('(max-width: 900px), (max-height: 699px)', () => build(false))
     return () => mm.revert()
   })
 

@@ -33,9 +33,7 @@ export default function Results() {
             <span className="n" ref={n88} aria-label="88 por cento">88%</span>
             <p className="t">dos casos tinham o autor entre os dois primeiros suspeitos indicados.</p>
             <p className="note">
-              Casos reais já resolvidos; pesos atribuídos por avaliadores cegos ao resultado. Regras simples de
-              contagem de evidências obtêm 72,5% a 76,0% em primeiro lugar nesta amostra. Amostra pequena: indica
-              viabilidade, não validação definitiva.
+              Casos reais já resolvidos; pesos atribuídos por avaliadores cegos ao resultado.
             </p>
           </div>
           <div className="side">
